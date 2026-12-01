@@ -72,3 +72,7 @@ npm-debug.log*
 # Logs
 *.log
 *.log.*
+
+.secrets.baseline
+docs/codebase-notes.md
+docs/superpowers/

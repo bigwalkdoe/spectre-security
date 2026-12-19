@@ -90,4 +90,4 @@ Four policy packages enforce security baselines:
 
 ## License
 
-MIT License - See [LICENSE](LICENSE) for details.
+Proprietary license - See [LICENSE](LICENSE) for details.

@@ -2,6 +2,18 @@
 # Main Security Orchestration Script (Repository Local Version)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# --- License (opt-in) ---
+# shellcheck source=lib/license.sh
+if [ -f "$SCRIPT_DIR/lib/license.sh" ]; then
+    . "$SCRIPT_DIR/lib/license.sh"
+elif [ -f "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/lib/license.sh" ]; then
+    . "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/lib/license.sh"
+fi
+if type spectre_require_license >/dev/null 2>&1; then
+    spectre_require_license "spectre-security" || exit 1
+fi
+
 SECURITY_LOG="$SCRIPT_DIR/security/logs/security-hardening.log"
 mkdir -p "$(dirname "$SECURITY_LOG")"
 DATE=$(date +%Y%m%d_%H%M%S)

@@ -17,6 +17,12 @@ echo "This script will install and configure all enhancement items."
 echo ""
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# --- License (opt-in) ---
+_spectre_script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib/license.sh
+if [ -f "$_spectre_script_dir/lib/license.sh" ]; then . "$_spectre_script_dir/lib/license.sh"; fi
+if type spectre_require_license >/dev/null 2>&1; then spectre_require_license "spectre-security" || exit 1; fi
+
 
 run_section() {
     local section="$1"

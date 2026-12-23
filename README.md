@@ -8,19 +8,19 @@ Defense-in-depth security baseline with continuous compliance monitoring, drift 
 
 ## Contents
 
-- [Overview](#overview)
-- [Features](#features)
-- [Quick start](#quick-start)
-- [Policy framework](#policy-framework)
-- [CI/CD pipeline](#cicd-pipeline)
-- [Compliance mapping](#compliance-mapping)
-- [Configuration](#configuration)
-- [Usage](#usage)
-- [Generated artifacts](#generated-artifacts)
-- [Testing](#testing)
-- [Project structure](#project-structure)
-- [Contributing](#contributing)
-- [License](#license)
+• [Overview](#overview)
+• [Features](#features)
+• [Quick start](#quick-start)
+• [Policy framework](#policy-framework)
+• [CI/CD pipeline](#cicd-pipeline)
+• [Compliance mapping](#compliance-mapping)
+• [Configuration](#configuration)
+• [Usage](#usage)
+• [Generated artifacts](#generated-artifacts)
+• [Testing](#testing)
+• [Project structure](#project-structure)
+• [Contributing](#contributing)
+• [License](#license)
 
 ## Overview
 
@@ -28,13 +28,13 @@ Spectre Security implements a defense-in-depth security strategy with automated 
 
 ## Features
 
-- **OPA policy validation:** 4 policy packages with unit tests.
-- **Security hardening:** Docker, file, and permission checks.
-- **Scanning:** Trivy filesystem/image scans and Gitleaks secret scanning.
-- **Integrity and monitoring:** AIDE file integrity and Wazuh agent status checks.
-- **SBOM generation:** CycloneDX and SPDX formats.
-- **Drift detection:** live-vs-baseline comparison with remediation helpers.
-- **Alerting:** Slack, webhook, and email notifications.
+• **OPA policy validation:** 4 policy packages with unit tests.
+• **Security hardening:** Docker, file, and permission checks.
+• **Scanning:** Trivy filesystem/image scans and Gitleaks secret scanning.
+• **Integrity and monitoring:** AIDE file integrity and Wazuh agent status checks.
+• **SBOM generation:** CycloneDX and SPDX formats.
+• **Drift detection:** live-vs-baseline comparison with remediation helpers.
+• **Alerting:** Slack, webhook, and email notifications.
 
 ## Quick start
 
@@ -58,30 +58,30 @@ Spectre Security implements a defense-in-depth security strategy with automated 
 ## Policy framework
 
 ### 1. Backup Policy (`security/opa/policies/backup-policy.rego`)
-- Encryption at rest required
-- Minimum 7-day retention
-- Off-site replication required
-- Backup freshness <= 24 hours
+• Encryption at rest required
+• Minimum 7-day retention
+• Off-site replication required
+• Backup freshness <= 24 hours
 
 ### 2. Docker Security (`security/opa/policies/docker-security.rego`)
-- No privileged containers
-- No sensitive bind mounts (`/etc`, `/var/run`, `/proc`, `/sys`, `/dev`)
-- Memory limits required
-- No 0.0.0.0 port bindings
-- Health checks required
+• No privileged containers
+• No sensitive bind mounts (`/etc`, `/var/run`, `/proc`, `/sys`, `/dev`)
+• Memory limits required
+• No 0.0.0.0 port bindings
+• Health checks required
 
 ### 3. Network Security (`security/opa/policies/network-security.rego`)
-- VPN required for remote access
-- No host networking
-- Only allowed ports open (22, 80, 443, 3002, 9090, 9093, 8081, 3100, 8123, 5432, 6379)
+• VPN required for remote access
+• No host networking
+• Only allowed ports open (22, 80, 443, 3002, 9090, 9093, 8081, 3100, 8123, 5432, 6379)
 
 ### 4. Security Compliance (`security/opa/policies/security-compliance.rego`)
-- Firewall enabled
-- SSH key-based authentication
-- Audit logging enabled
-- Intrusion detection active
-- File integrity monitoring (AIDE)
-- Automated security scanning
+• Firewall enabled
+• SSH key-based authentication
+• Audit logging enabled
+• Intrusion detection active
+• File integrity monitoring (AIDE)
+• Automated security scanning
 
 ## CI/CD pipeline
 
@@ -97,17 +97,17 @@ Spectre Security implements a defense-in-depth security strategy with automated 
 ### Drift Detection Workflow (`.github/workflows/drift-detection.yml`)
 **Triggers**: Every 6 hours, Push, Manual
 
-- Runs drift detection against baseline
-- Creates/updates/closes GitHub issues automatically
-- Uploads drift reports as artifacts (30-day retention)
+• Runs drift detection against baseline
+• Creates/updates/closes GitHub issues automatically
+• Uploads drift reports as artifacts (30-day retention)
 
 ## Compliance mapping
 
 Policies mapped to frameworks:
-- **CIS Controls v8 / Docker Benchmark**: 90% coverage
-- **NIST 800-53 Rev 5**: 88% coverage
-- **SOC 2 Type II**: 89% coverage
-- **ISO 27001:2022**: 87% coverage
+• **CIS Controls v8 / Docker Benchmark**: 90% coverage
+• **NIST 800-53 Rev 5**: 88% coverage
+• **SOC 2 Type II**: 89% coverage
+• **ISO 27001:2022**: 87% coverage
 
 See [`security/compliance/COMPLIANCE_MAPPING.md`](security/compliance/COMPLIANCE_MAPPING.md)
 
@@ -193,12 +193,12 @@ opa test -v security/opa/policies/
 
 ## Requirements
 
-- Docker
-- Trivy (`pip install trivy` or binary)
-- Gitleaks (`go install github.com/gitleaks/gitleaks/v8@latest`)
-- OPA (`curl -L -o opa https://github.com/open-policy-agent/opa/releases/download/v0.67.0/opa_linux_amd64_static`)
-- AIDE (`dnf install aide` / `apt install aide`)
-- jq, curl, systemd
+• Docker
+• Trivy (`pip install trivy` or binary)
+• Gitleaks (`go install github.com/gitleaks/gitleaks/v8@latest`)
+• OPA (`curl -L -o opa https://github.com/open-policy-agent/opa/releases/download/v0.67.0/opa_linux_amd64_static`)
+• AIDE (`dnf install aide` / `apt install aide`)
+• jq, curl, systemd
 
 ## Project structure
 
@@ -223,13 +223,13 @@ opa test -v security/opa/policies/
 
 Key files:
 
-- `security/baseline-runner.sh`: main orchestrator (10 phases)
-- `security/drift-detection.sh`: live-vs-baseline comparison
-- `security/remediate-drift.sh`: auto-fix where possible
-- `security/generate-remediation-commands.sh`: prioritized fix commands
-- `security/alerting.sh`: webhook/Slack/email notifications
-- `security/generate-sbom.sh`: CycloneDX + SPDX SBOM
-- `security/test-opa-policies.sh`: OPA policy unit tests
+• `security/baseline-runner.sh`: main orchestrator (10 phases)
+• `security/drift-detection.sh`: live-vs-baseline comparison
+• `security/remediate-drift.sh`: auto-fix where possible
+• `security/generate-remediation-commands.sh`: prioritized fix commands
+• `security/alerting.sh`: webhook/Slack/email notifications
+• `security/generate-sbom.sh`: CycloneDX + SPDX SBOM
+• `security/test-opa-policies.sh`: OPA policy unit tests
 
 ## Contributing
 
@@ -248,7 +248,7 @@ https://arcvanti-devtools.fly.dev/catalog/
 
 ## Commercial License
 
-Evaluate locally. For supported/production use, get a commercial license at [Arcvanti Devtools](https://arcvanti-devtools.fly.dev/catalog/) — or get the [Bundle](https://arcvanti-devtools.fly.dev/catalog/) for all tools.
+Evaluate locally. For supported/production use, get a commercial license at [Arcvanti Devtools](https://arcvanti-devtools.fly.dev/catalog/): or get the [Bundle](https://arcvanti-devtools.fly.dev/catalog/) for all tools.
 
 ### Activate a license
 

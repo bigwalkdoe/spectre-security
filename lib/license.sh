@@ -103,7 +103,8 @@ spectre_license_token_expired() {
   if ! spectre_license_b64url_to_file "$p" "$tmp"; then
     rm -f "$tmp"; return 1
   fi
-  exp="$(jq -r 'exp // empty' "$tmp" 2>/dev/null)"
+  # Offline boundary = earliest of exp and offline_until (SDK parity).
+  exp="$(jq -r '([.exp, .offline_until] | map(select(. != null)) | min) // empty' "$tmp" 2>/dev/null)"
   rm -f "$tmp"
   [[ -z "$exp" || "$exp" == "null" ]] && return 1
   [[ "$(date +%s)" -ge "$exp" ]]
